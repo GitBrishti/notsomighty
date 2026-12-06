@@ -1168,3 +1168,191 @@
   }
 
 }
+
+/* =========================================
+   13 — MOBILE STORY: SCROLL CHOREOGRAPHY
+   Scoped to the existing story. No new artwork.
+========================================= */
+
+/* Include touch-first devices even if their browser uses a wide viewport. */
+@media (max-width: 899px), (hover: none) and (pointer: coarse) {
+  .site .nsm-story,
+  .site .nsm-story.is-directed {
+    height: auto;
+    min-height: 0;
+  }
+
+  .site .nsm-story .story-stage,
+  .site .nsm-story.is-directed .story-stage {
+    position: relative;
+    top: auto;
+    height: auto;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    align-items: start;
+    align-content: start;
+    gap: 26px;
+    padding: 38px clamp(20px, 6vw, 56px) 22px;
+  }
+
+  .site .nsm-story .story-copy {
+    width: 100%;
+    max-width: 580px;
+    margin-inline: auto;
+  }
+
+  .site .nsm-story .story-copy h2 {
+    font-size: clamp(36px, 9.8vw, 72px);
+    margin: 18px 0;
+    line-height: 1.02;
+  }
+
+  .site .nsm-story .story-copy p {
+    font-size: clamp(15px, 2.4vw, 17px);
+    margin: 18px 0;
+  }
+
+  .site .nsm-story .story-line-one {
+    transform: translateX(calc((var(--p) - .5) * 30px));
+  }
+
+  .site .nsm-story .story-line-two {
+    transform: translateX(calc((.5 - var(--p)) * 44px))
+      rotate(calc((var(--p) - .5) * 6deg));
+  }
+
+  .site .nsm-story .story-art {
+    width: 100%;
+    max-width: 500px;
+    height: clamp(250px, 79vw, 410px);
+    margin: 0 auto;
+  }
+
+  .site .nsm-story .story-art-shape {
+    inset: 9% 12%;
+    border-radius: calc(25% + var(--p) * 30%) 35%
+      calc(55% - var(--p) * 25%) 42%;
+    transform: translateY(calc((var(--p) - .5) * 34px))
+      rotate(calc(-22deg + var(--p) * 44deg))
+      scale(calc(.86 + var(--p) * .18));
+  }
+
+  .site .nsm-story .story-frame {
+    padding: clamp(5px, 2vw, 10px);
+    box-sizing: border-box;
+  }
+
+  .site .nsm-story .story-frame-1 {
+    top: 4%;
+    left: 8%;
+    width: 53%;
+    height: 80%;
+    transform: translate(calc((.5 - var(--p)) * 52px), calc((.5 - var(--p)) * 30px))
+      rotate(calc(-17deg + var(--p) * 13deg))
+      scale(calc(.90 + var(--p) * .10));
+  }
+
+  .site .nsm-story .story-frame-2 {
+    right: 8%;
+    bottom: 5%;
+    width: 51%;
+    height: 76%;
+    transform: translate(calc((var(--p) - .5) * 52px), calc((var(--p) - .5) * 38px))
+      rotate(calc(18deg - var(--p) * 12deg))
+      scale(calc(.92 + var(--p) * .08));
+  }
+
+  .site .nsm-story .story-art-single .story-frame-1 {
+    left: 14%;
+    width: 72%;
+    height: 88%;
+  }
+
+  .site .nsm-story .story-frame img {
+    object-fit: contain;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .site .nsm-story .story-art-sticker {
+    right: 2%;
+    bottom: 2%;
+    width: clamp(60px, 19vw, 90px);
+    font-size: clamp(10px, 3vw, 14px);
+    transform: translateY(calc((.5 - var(--p)) * 22px))
+      rotate(calc(-25deg + var(--p) * 50deg));
+  }
+
+  .site .nsm-story .story-star {
+    top: 22px;
+    right: 6%;
+    font-size: clamp(32px, 8vw, 58px);
+    opacity: .7;
+    z-index: 0;
+  }
+
+  .site .nsm-story .story-bottom {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-width: 580px;
+    margin-inline: auto;
+    font-size: clamp(8px, 2vw, 10px);
+    gap: 8px;
+  }
+}
+
+/* A brief entrance flourish, layered over the reversible scroll transforms.
+   Individual translate/rotate/scale properties do not replace transform.
+   Finite duration avoids a perpetual distraction. */
+@keyframes nsmStoryFrameOneDrift {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  35% { translate: -9px -13px; rotate: -5deg; }
+  70% { translate: 6px 3px; rotate: 3deg; }
+}
+@keyframes nsmStoryFrameTwoDrift {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  35% { translate: 10px 9px; rotate: 5deg; }
+  70% { translate: -4px -7px; rotate: -3deg; }
+}
+@keyframes nsmStoryShapeBreathe {
+  0%, 100% { scale: 1; rotate: 0deg; }
+  45% { scale: 1.10 .94; rotate: 9deg; }
+  75% { scale: .97 1.05; rotate: -5deg; }
+}
+@keyframes nsmStoryStickerDrift {
+  0%, 100% { rotate: 0deg; translate: 0 0; }
+  40% { rotate: 13deg; translate: 0 -8px; }
+  75% { rotate: -6deg; translate: 0 2px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @media (max-width: 899px), (hover: none) and (pointer: coarse) {
+    .site .nsm-story .story-stage.is-in-view .story-frame-1 {
+      animation: nsmStoryFrameOneDrift 4.4s ease-in-out both;
+    }
+    .site .nsm-story .story-stage.is-in-view .story-frame-2 {
+      animation: nsmStoryFrameTwoDrift 4.4s ease-in-out both;
+    }
+    .site .nsm-story .story-stage.is-in-view .story-art-shape {
+      animation: nsmStoryShapeBreathe 4.4s ease-in-out both;
+    }
+    .site .nsm-story .story-stage.is-in-view .story-art-sticker {
+      animation: nsmStoryStickerDrift 4.4s ease-in-out both;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @media (max-width: 899px), (hover: none) and (pointer: coarse) {
+    .site .nsm-story .story-stage { --p: .5 !important; }
+    .site .nsm-story :is(.story-line-one, .story-line-two) { transform: none; }
+    .site .nsm-story :is(.story-frame, .story-art-shape, .story-art-sticker) {
+      animation: none !important;
+      translate: none;
+      rotate: none;
+      scale: none;
+    }
+  }
+}

@@ -1695,7 +1695,7 @@ export default function App() {
 
   function changeAccountSession(active) {
     const isActive =
-      Boolean(active) && import.meta.env.DEV;
+      Boolean(active) && (import.meta.env.DEV || import.meta.env.VITE_ENABLE_MOCK_CHECKOUT === "true");
 
     setAccountPreview(isActive);
 
@@ -1835,7 +1835,7 @@ export default function App() {
   function startPayment() {
 
     if (
-      !import.meta.env.DEV ||
+      !(import.meta.env.DEV || import.meta.env.VITE_ENABLE_MOCK_CHECKOUT === "true") ||
       route !== "checkout" ||
       loading ||
       error ||

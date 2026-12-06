@@ -19,7 +19,7 @@ import {
 
 import "./ShoppingFlow.css";
 
-const LOCAL_DEVELOPMENT = import.meta.env.DEV;
+const LOCAL_DEVELOPMENT = (import.meta.env.DEV || import.meta.env.VITE_ENABLE_MOCK_CHECKOUT === "true");
 
 const EMPTY_ADDRESS = {
   name: "",

@@ -45,7 +45,7 @@ export default function PaymentFlow({ session }) {
     (item) => item.id === method
   );
 
-  if (!import.meta.env.DEV || !session) {
+  if (!(import.meta.env.DEV || import.meta.env.VITE_ENABLE_MOCK_CHECKOUT === "true") || !session) {
     return (
       <section className="pf-page">
         <div className="pf-result">

@@ -542,7 +542,7 @@ export default function AccountDetails({
   addresses,
   setAddresses,
 }) {
-  if (!accountPreview || !import.meta.env.DEV) {
+  if (!accountPreview || !(import.meta.env.DEV || import.meta.env.VITE_ENABLE_MOCK_CHECKOUT === "true")) {
     return (
       <section className="nsm-detail-page">
         <div className="nsm-detail-empty">

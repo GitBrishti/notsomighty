@@ -1,0 +1,269 @@
+
+/* =========================================
+   NOTSOMIGHTY MOTION EXPERIENCE
+
+   Original fonts, images, colours,
+   textures and logo remain unchanged.
+========================================= */
+
+
+/* =========================================
+   TRAVELLING LOGO DOT
+========================================= */
+
+.nsm-travelling-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 110;
+
+  pointer-events: none;
+
+  /* Perfectly rounded dot */
+  border-radius: 50%;
+
+  /* Automatic background contrast */
+  background: #ffffff;
+  mix-blend-mode: difference;
+
+  will-change: transform;
+}
+
+.nsm-travelling-dot[hidden] {
+  display: none !important;
+}
+
+.site img.nsm-dot-away {
+  clip-path: var(--nsm-dot-cutout);
+}
+
+
+/* =========================================
+   SCROLL REVEAL
+========================================= */
+
+@keyframes nsm-enter {
+  from {
+    opacity: 0.68;
+    translate: 0 18px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.site .nsm-motion-reveal {
+  animation:
+    nsm-enter
+    650ms
+    cubic-bezier(0.2, 0.75, 0.25, 1)
+    both;
+}
+
+
+/* =========================================
+   COLLECTION CARD MOTION
+========================================= */
+
+.site .category-grid .bouncy-category {
+  animation: none !important;
+}
+
+.site
+  .category-grid
+  .bouncy-category.nsm-motion-reveal {
+  animation:
+    nsm-enter
+    650ms
+    cubic-bezier(0.2, 0.75, 0.25, 1)
+    both !important;
+}
+
+
+/* =========================================
+   INTERACTIVE ELEMENTS
+========================================= */
+
+.site :is(
+  .pill-button,
+  .round-icon,
+  .product-tile,
+  .related-card,
+  .category-card,
+  .nsm-detail-button,
+  .nsm-profile-card
+) {
+  transition:
+    transform 260ms
+      cubic-bezier(0.2, 0.75, 0.25, 1),
+
+    box-shadow 260ms ease,
+
+    translate 260ms ease;
+}
+
+
+/* =========================================
+   ARROW ANIMATIONS
+========================================= */
+
+.site .circle-arrow,
+.site .pill-button svg,
+.site .related-card svg {
+  transition:
+    transform 240ms
+      cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+
+/* =========================================
+   ORIGINAL ARTWORK MOTION
+========================================= */
+
+.site .product-picture img,
+.site .hero-poster img {
+  transition:
+    transform 650ms
+      cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+
+/* =========================================
+   DESKTOP HOVER EXPERIENCE
+========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+
+  /* COLLECTION CARDS */
+
+  .site
+    .category-grid
+    .bouncy-category:hover {
+    transform:
+      translateY(-7px)
+      rotate(-1deg);
+  }
+
+
+  /* PRODUCT CARDS */
+
+  .site .product-tile:hover {
+    transform: translateY(-6px);
+  }
+
+
+  /* RELATED COLLECTIONS */
+
+  .site .related-card:hover {
+    transform: translateY(-4px);
+  }
+
+
+  /* INTERACTIVE ARROWS */
+
+  .site
+    :is(.product-tile, .category-card):hover
+    .circle-arrow,
+
+  .site .related-card:hover svg,
+
+  .site
+    .pill-button:not(:disabled):not(
+      [aria-disabled="true"]
+    ):hover svg {
+    transform: translate(2px, -2px);
+  }
+
+
+  /* PRODUCT ARTWORK ZOOM */
+
+  .site
+    .product-tile:hover
+    .product-picture img {
+    transform: scale(1.035);
+  }
+
+
+  /* HERO ARTWORK ZOOM */
+
+  .site .hero-poster:hover img {
+    transform: scale(1.025);
+  }
+
+
+  /* FOOTER LINK INTERACTION */
+
+  .site .footer-links a {
+    transition: translate 220ms ease;
+  }
+
+  .site .footer-links a:hover {
+    translate: 4px 0;
+  }
+
+}
+
+
+/* =========================================
+   BUTTON PRESS ANIMATION
+========================================= */
+
+.site
+  :is(
+    .pill-button,
+    .round-icon,
+    .nsm-detail-button
+  ):not(:disabled):not(
+    [aria-disabled="true"]
+  ):active {
+  transform:
+    translateY(1px)
+    scale(0.98);
+}
+
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .nsm-travelling-dot {
+    display: none !important;
+  }
+
+  .site img.nsm-dot-away {
+    clip-path: none !important;
+  }
+
+  .site .nsm-motion-reveal,
+
+  .site
+    .category-grid
+    .bouncy-category.nsm-motion-reveal {
+    animation: none !important;
+    opacity: 1;
+    translate: none;
+  }
+
+  .site :is(
+    .pill-button,
+    .round-icon,
+    .product-tile,
+    .related-card,
+    .category-card,
+    .nsm-detail-button,
+    .nsm-profile-card,
+    .circle-arrow,
+    .product-picture img,
+    .hero-poster img,
+    .footer-links a,
+    .pill-button svg,
+    .related-card svg
+  ) {
+    transition: none !important;
+  }
+
+}

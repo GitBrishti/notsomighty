@@ -1,0 +1,502 @@
+
+/* NOTSOMIGHTY — CUSTOMER ACCOUNT */
+
+.nsm-account-layout,
+.nsm-profile {
+  --nsm-teal: #1f9d8f;
+  --nsm-yellow: #eac56a;
+  --nsm-coral: #e86f50;
+  --nsm-cream: #fef0d6;
+  --nsm-ink: #25251f;
+
+  color: var(--nsm-ink);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 55px 24px;
+}
+
+.nsm-account-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.nsm-account-art {
+  position: relative;
+  overflow: hidden;
+  min-height: 580px;
+  padding: 42px;
+  background: var(--nsm-teal);
+  border: 2px solid var(--nsm-ink);
+  border-radius: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.nsm-account-eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.nsm-account-art h2 {
+  position: relative;
+  font-size: clamp(38px, 5vw, 65px);
+  line-height: 1.05;
+  margin: 20px 0;
+  letter-spacing: -2px;
+}
+
+.nsm-account-art p {
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.nsm-art-symbol {
+  color: var(--nsm-yellow);
+  font-size: 100px;
+  line-height: 1;
+}
+
+.nsm-art-sticker {
+  align-self: flex-end;
+  width: 125px;
+  height: 125px;
+  margin-top: 30px;
+  border: 2px solid var(--nsm-ink);
+  background: var(--nsm-yellow);
+  border-radius: 50%;
+  transform: rotate(12deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 10px;
+  font-weight: 900;
+  text-align: center;
+}
+
+.nsm-account-panel {
+  background: var(--nsm-cream);
+  border: 2px solid var(--nsm-ink);
+  border-radius: 30px;
+  padding: 42px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.nsm-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  margin-bottom: 30px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.nsm-account-panel h1,
+.nsm-profile-banner h1 {
+  font-size: clamp(38px, 5vw, 62px);
+  letter-spacing: -2px;
+  line-height: 1.1;
+  margin: 0 0 12px;
+}
+
+.nsm-account-description {
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.nsm-preview-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff9ed;
+  border: 1px dashed #837b68;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  margin-bottom: 24px;
+}
+
+.nsm-preview-notice svg {
+  flex-shrink: 0;
+}
+
+.nsm-account-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.nsm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nsm-field span {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.nsm-field input {
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 48px;
+  padding: 13px 15px;
+  border: 1.5px solid var(--nsm-ink);
+  border-radius: 12px;
+  background: #fffaf0;
+  color: var(--nsm-ink);
+  font: inherit;
+  font-size: 14px;
+}
+
+.nsm-field input:focus {
+  outline: 2px solid var(--nsm-teal);
+  outline-offset: 2px;
+}
+
+.nsm-password {
+  position: relative;
+}
+
+.nsm-password input {
+  padding-right: 50px;
+}
+
+.nsm-password button {
+  position: absolute;
+  top: 50%;
+  right: 13px;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--nsm-ink);
+}
+
+.nsm-forgot {
+  align-self: flex-end;
+  color: var(--nsm-ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.nsm-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.nsm-checkbox input {
+  accent-color: var(--nsm-teal);
+}
+
+.nsm-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  min-height: 52px;
+  padding: 14px 22px;
+  background: var(--nsm-coral);
+  border: 2px solid var(--nsm-ink);
+  border-radius: 50px;
+  color: var(--nsm-ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 3px 4px 0 var(--nsm-ink);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.nsm-primary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 6px 0 var(--nsm-ink);
+}
+
+.nsm-primary:active {
+  transform: translate(3px, 4px);
+  box-shadow: none;
+}
+
+.nsm-account-bottom {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.nsm-account-bottom a {
+  color: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+.nsm-form-error,
+.nsm-form-success {
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.nsm-form-error {
+  background: #fce0dc;
+  color: #9c2525;
+}
+
+.nsm-form-success {
+  background: #dcefe3;
+  color: #205c3c;
+}
+
+/* PROFILE */
+
+.nsm-profile-banner {
+  background: var(--nsm-teal);
+  border: 2px solid var(--nsm-ink);
+  border-radius: 30px;
+  padding: 45px 24px;
+  text-align: center;
+}
+
+.nsm-avatar {
+  display: grid;
+  place-items: center;
+  width: 85px;
+  height: 85px;
+  border: 2px solid var(--nsm-ink);
+  border-radius: 50%;
+  background: var(--nsm-yellow);
+  margin: 0 auto 24px;
+}
+
+.nsm-demo-label {
+  display: inline-block;
+  background: var(--nsm-cream);
+  border: 1px solid var(--nsm-ink);
+  padding: 7px 13px;
+  border-radius: 50px;
+  font-size: 10px;
+  font-weight: 800;
+  margin-top: 16px;
+}
+
+.nsm-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.nsm-profile-card {
+  padding: 30px;
+  border: 2px solid var(--nsm-ink);
+  border-radius: 24px;
+  min-width: 0;
+  min-height: 190px;
+}
+
+.nsm-profile-card h2 {
+  font-size: 25px;
+  margin: 16px 0 10px;
+}
+
+.nsm-profile-card p {
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.nsm-profile-card small {
+  display: block;
+  margin-top: 15px;
+  font-size: 12px;
+}
+
+.nsm-profile-card a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  font-weight: 800;
+  margin-top: 15px;
+}
+
+.nsm-teal {
+  background: var(--nsm-teal);
+}
+
+.nsm-yellow {
+  background: var(--nsm-yellow);
+}
+
+.nsm-coral {
+  background: var(--nsm-coral);
+}
+
+.nsm-cream {
+  background: var(--nsm-cream);
+}
+
+.nsm-profile-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 35px;
+}
+
+.nsm-logout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 22px;
+  border: 2px solid var(--nsm-ink);
+  border-radius: 50px;
+  background: var(--nsm-cream);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 800px) {
+  .nsm-account-layout {
+    grid-template-columns: 1fr;
+    padding: 24px 16px;
+  }
+
+  .nsm-account-art {
+    min-height: auto;
+    padding: 25px;
+  }
+
+  .nsm-account-art h2 {
+    font-size: 36px;
+  }
+
+  .nsm-art-symbol {
+    font-size: 60px;
+  }
+
+  .nsm-art-sticker {
+    width: 85px;
+    height: 85px;
+    font-size: 8px;
+    margin-top: 12px;
+  }
+
+  .nsm-account-panel {
+    padding: 25px;
+  }
+
+  .nsm-profile {
+    padding: 24px 16px;
+  }
+}
+
+@media (max-width: 500px) {
+  .nsm-profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nsm-profile-card {
+    padding: 24px;
+  }
+
+  .nsm-profile-actions {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nsm-primary {
+    transition: none;
+  }
+}
+
+
+/* REFINED ACCOUNT FORM */
+
+.nsm-account-form {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  gap: 16px;
+}
+
+.nsm-account-form input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 54px;
+  padding: 16px 18px;
+  border: 1.5px solid #25251f;
+  border-radius: 12px;
+  background: #fffaf0;
+  color: #25251f;
+  font: inherit;
+  font-size: 14px;
+}
+
+.nsm-account-form input::placeholder {
+  color: #817c71;
+  opacity: 1;
+}
+
+.nsm-account-form input:focus {
+  outline: 2px solid #1f9d8f;
+  outline-offset: 2px;
+}
+
+.nsm-password input {
+  padding-right: 52px;
+}
+
+.nsm-password button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nsm-account-description {
+  margin-bottom: 28px;
+}
+
+.nsm-account-form .nsm-primary {
+  margin-top: 8px;
+  min-height: 55px;
+}
+
+.nsm-account-bottom {
+  font-size: 13px;
+}
+
+.nsm-account-form:disabled {
+  opacity: 0.65;
+}
+
+.nsm-account-form :disabled {
+  cursor: not-allowed;
+}
+
+.nsm-account-unavailable {
+  font-size: 13px;
+  margin-top: 18px;
+  text-align: center;
+}

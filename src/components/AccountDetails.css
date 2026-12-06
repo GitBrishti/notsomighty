@@ -1,0 +1,385 @@
+
+/* NOTSOMIGHTY — ACCOUNT DETAILS */
+
+.nsm-detail-page {
+  --ink: #25251f;
+  --teal: #1f9d8f;
+  --yellow: #eac56a;
+  --coral: #e86f50;
+  --cream: #fef0d6;
+
+  max-width: 1200px;
+  min-height: 65vh;
+  margin: 0 auto;
+  padding: 48px 24px 65px;
+  color: var(--ink);
+}
+
+.nsm-detail-heading {
+  background: var(--teal);
+  padding: 35px;
+  border: 2px solid var(--ink);
+  border-radius: 28px;
+  margin-bottom: 32px;
+}
+
+.nsm-detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+.nsm-detail-eyebrow {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.nsm-detail-heading h1 {
+  font-size: clamp(34px, 6vw, 65px);
+  line-height: 1.1;
+  letter-spacing: -2px;
+  margin: 0 0 12px;
+}
+
+.nsm-detail-heading p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.nsm-detail-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.nsm-detail-toolbar h2 {
+  font-size: 24px;
+  margin: 0;
+}
+
+.nsm-detail-button,
+.nsm-detail-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 22px;
+  min-height: 46px;
+  box-sizing: border-box;
+  border: 2px solid var(--ink);
+  border-radius: 50px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nsm-detail-button {
+  background: var(--coral);
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.nsm-detail-button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.nsm-detail-outline {
+  background: var(--cream);
+}
+
+.nsm-detail-empty {
+  background: var(--cream);
+  border: 2px dashed var(--ink);
+  border-radius: 28px;
+  padding: 60px 24px;
+  text-align: center;
+}
+
+.nsm-detail-symbol {
+  display: grid;
+  place-items: center;
+  width: 85px;
+  height: 85px;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  margin: 0 auto 24px;
+  transform: rotate(-8deg);
+}
+
+.nsm-detail-empty h2,
+.nsm-tracking-card h2 {
+  font-size: clamp(25px, 4vw, 35px);
+  margin: 0 0 12px;
+}
+
+.nsm-detail-empty p,
+.nsm-tracking-card p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.nsm-address-form {
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 24px;
+  padding: 30px;
+  margin-bottom: 25px;
+}
+
+.nsm-address-form h2 {
+  font-size: 26px;
+  margin: 0 0 24px;
+}
+
+.nsm-address-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.nsm-address-fields input,
+.nsm-tracking-form input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  padding: 15px;
+  background: #fffaf0;
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.nsm-address-fields input:focus,
+.nsm-tracking-form input:focus {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.nsm-full-width {
+  grid-column: 1 / -1;
+}
+
+.nsm-address-types {
+  display: flex;
+  gap: 10px;
+  margin: 24px 0;
+}
+
+.nsm-address-types button {
+  padding: 9px 20px;
+  border: 1.5px solid var(--ink);
+  border-radius: 30px;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.nsm-address-types button.selected {
+  background: var(--teal);
+  font-weight: 800;
+}
+
+.nsm-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.nsm-address-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.nsm-address-card {
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 22px;
+  padding: 25px;
+  overflow-wrap: anywhere;
+}
+
+.nsm-address-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.nsm-address-tag {
+  padding: 6px 15px;
+  background: var(--yellow);
+  border: 1px solid var(--ink);
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.nsm-address-card h3 {
+  font-size: 23px;
+  margin-bottom: 12px;
+}
+
+.nsm-address-card p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 3px 0;
+}
+
+.nsm-address-card-actions {
+  display: flex;
+  gap: 20px;
+  border-top: 1px solid #b9ac95;
+  padding-top: 18px;
+  margin-top: 20px;
+}
+
+.nsm-address-card-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  border: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nsm-detail-error {
+  background: #fce0dc;
+  color: #9c2525;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.nsm-tracking-card {
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 28px;
+  padding: 40px 25px;
+  text-align: center;
+}
+
+.nsm-tracking-form {
+  display: flex;
+  gap: 12px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.nsm-tracking-form button {
+  flex-shrink: 0;
+}
+
+.nsm-tracking-message {
+  margin-top: 24px;
+  padding: 15px;
+  background: #fffaf0;
+  border-radius: 12px;
+}
+
+.nsm-tracking-stages {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-top: 35px;
+}
+
+.nsm-tracking-stage {
+  text-align: center;
+}
+
+.nsm-tracking-stage span {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  border: 1.5px dashed var(--ink);
+  background: var(--cream);
+  border-radius: 50%;
+  margin: 0 auto 10px;
+  font-weight: 700;
+}
+
+.nsm-tracking-stage p {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.nsm-tracking-caption {
+  text-align: center;
+  font-size: 12px;
+  margin-top: 20px;
+}
+
+@media (max-width: 650px) {
+  .nsm-detail-page {
+    padding: 24px 16px 40px;
+  }
+
+  .nsm-detail-heading {
+    padding: 25px;
+  }
+
+  .nsm-address-fields,
+  .nsm-address-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nsm-address-form {
+    padding: 20px;
+  }
+
+  .nsm-tracking-form {
+    flex-direction: column;
+  }
+
+  .nsm-tracking-stages {
+    gap: 5px;
+  }
+
+  .nsm-tracking-stage span {
+    width: 34px;
+    height: 34px;
+  }
+
+  .nsm-tracking-stage p {
+    font-size: 10px;
+  }
+
+  .nsm-detail-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nsm-detail-button {
+    transition: none;
+  }
+}
